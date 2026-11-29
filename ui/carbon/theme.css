@@ -97,10 +97,10 @@
   --radio-on-fg: #ffffff;
 
   --toolbar-surface: #ffffff;
-  --toolbar-border: #393939;
-  --toolbar-fg: #f4f4f4;
-  --toolbar-hover: #353535;
-  --toolbar-active: #525252;
+  --toolbar-border: #e0e0e0;
+  --toolbar-fg: #161616;
+  --toolbar-hover: #e8e8e8;
+  --toolbar-active: #c6c6c6;
   --sidebar-surface: #f4f4f4;
   --sidebar-selected-bg: #e0e0e0;
   --format-bar-bg: #ffffff;
