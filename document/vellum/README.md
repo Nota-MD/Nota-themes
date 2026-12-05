@@ -19,10 +19,10 @@ into the Nota About credits or the core installer.
 
 ---
 
-# Vellum（中文）
+# Vellum (Chinese)
 
-Vellum 是一套暖色手稿感的文档主题。西文使用 **Special Elite**，中文回落到
-**汇文明朝体 GBK**。版面采用较窄的阅读列、克制的首行缩进、细线与朱红色强调，
-适合长篇笔记、草稿与书信体排版。
+Vellum is a warm, manuscript-feeling document theme. Latin text uses **Special Elite**, and Chinese falls back to
+**Huiwen Mincho GBK**. The layout uses a narrower reading column, restrained first-line indents, thin rules, and vermilion-red emphasis,
+suitable for long-form notes, drafts, and epistolary typesetting.
 
-字体和许可只随本主题包分发，不进入 Nota 安装包，也不同步到软件“关于”页。
+Fonts and licenses are distributed only with this theme package; they do not enter the Nota installer, nor are they synced to the software's "About" page.

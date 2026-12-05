@@ -1,23 +1,23 @@
-# Adwaita（只读内置文档主题）
+# Adwaita (read-only built-in document theme)
 
-这个目录属于 Nota 安装内容，**不要在这里创建、修改或删除任何文件**。
-`theme.css` 与 `dark.css` 是随应用发布的只读内置主题；用户目录里的同名文件
-也不会覆盖它们。
+This directory is part of the Nota installation content. **Do not create, modify, or delete any files here**.
+`theme.css` and `dark.css` are read-only built-in themes shipped with the application; files with the same names in the user directory
+will not override them either.
 
-## 自定义文档主题放哪里
+## Where to put custom document themes
 
-文档主题只管编辑区正文，不等同于界面风格。界面风格另有独立的 `ui-styles`
-目录。
+Document themes only control the body text of the editing area and are not the same as UI styles. UI styles have a separate `ui-styles`
+directory.
 
-### Linux / 其他 XDG Unix-like 系统
+### Linux / other XDG Unix-like systems
 
-默认目录：
+Default directory:
 
 ```text
 ~/.config/nota/themes/
 ```
 
-设置了 `XDG_CONFIG_HOME` 时：
+When `XDG_CONFIG_HOME` is set:
 
 ```text
 $XDG_CONFIG_HOME/nota/themes/
@@ -35,21 +35,21 @@ $XDG_CONFIG_HOME/nota/themes/
 %APPDATA%\nota\themes\
 ```
 
-通常展开为：
+Usually expands to:
 
 ```text
-C:\Users\<用户名>\AppData\Roaming\nota\themes\
+C:\Users\<username>\AppData\Roaming\nota\themes\
 ```
 
-## 用户主题格式
+## User theme format
 
-用户主题 id 使用 ASCII 字母、数字、`-` 和 `_`。例如：
+User theme ids use ASCII letters, digits, `-`, and `_`. For example:
 
 ```text
 my-theme.css
 ```
 
-CSS 里可以用相对路径引用同目录或主题根目录内的资源：
+In CSS, you can use relative paths to reference resources in the same directory or in the theme root directory:
 
 ```css
 @font-face {
@@ -64,9 +64,9 @@ CSS 里可以用相对路径引用同目录或主题根目录内的资源：
 }
 ```
 
-Unix-like 系统路径使用 `/`，Windows CSS URL 应使用 `/` 或正确转义的相对 URL；
-不要写死 `C:\...` 这类本机绝对路径。字体等第三方资源必须把许可证放在资源旁边。
+On Unix-like systems, paths use `/`; in Windows CSS URLs, use `/` or correctly escaped relative URLs;
+do not hard-code machine-local absolute paths such as `C:\...`. For third-party resources such as fonts, the license must be placed next to the resource.
 
-`adwaita` 和 `adwaita-dark` 是保留 id，用户主题不能覆盖。
-界面风格不是文档主题，不要放进 `themes/`；界面风格使用独立的
-`ui-styles/` 目录。
+`adwaita` and `adwaita-dark` are reserved ids and cannot be overridden by user themes.
+UI styles are not document themes; do not put them in `themes/`; UI styles use the separate
+`ui-styles/` directory.
