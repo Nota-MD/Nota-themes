@@ -95,6 +95,10 @@ Adwaita，GitHub 使用 GitHub，Carbon 使用 IBM Documentation，CDE 使用 CD
 
 版本、兼容范围和下载地址同时发布在 [`latest.json`](latest.json)，使用方可忽略其中不认识的字段。
 
+GitHub Release 使用 `release-20270101` 这样的滚动日期标签，主题包自身仍保留语义
+版本。详见 [`docs/RELEASES.md`](docs/RELEASES.md)：`latest.json` 中未变化的包可以
+继续指向旧 Release。
+
 ## 贡献
 
 主题必须只使用 CSS 和声明的资源，不需要主程序加入主题专用分支；随附字体、图像和图标许可证；
