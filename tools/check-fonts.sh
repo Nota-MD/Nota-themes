@@ -22,6 +22,12 @@ for f in \
   ui/carbon/assets/fonts/IBMPlexMono-Regular.woff2 \
   ui/carbon/assets/fonts/IBM-PLEX-SANS-SC-OFL-1.1.txt \
   ui/carbon/assets/fonts/IBM-PLEX-MONO-OFL-1.1.txt \
+  document/ibm-documentation/assets/fonts/IBMPlexMath-Regular.woff2 \
+  document/ibm-documentation/assets/fonts/IBM-PLEX-MATH-OFL-1.1.txt \
+  document/ibm-documentation-light/assets/fonts/IBMPlexMath-Regular.woff2 \
+  document/ibm-documentation-light/assets/fonts/IBM-PLEX-MATH-OFL-1.1.txt \
+  document/ibm-documentation-dark/assets/fonts/IBMPlexMath-Regular.woff2 \
+  document/ibm-documentation-dark/assets/fonts/IBM-PLEX-MATH-OFL-1.1.txt \
   ui/cde/assets/fonts/Nota-WenQuanYi-Bitmap-Song-EBDT-16px.woff2 \
   ui/cde/assets/fonts/WQY-Bitmap-Song-COPYRIGHT.txt \
   ui/cde/assets/fonts/GPL-2.0.txt \
@@ -48,6 +54,10 @@ grep -q '@font-face' ui/adwaita/theme.css || { echo "FAIL Adwaita has no @font-f
 grep -q '@font-face' ui/carbon/theme.css || { echo "FAIL Carbon has no @font-face" >&2; fail=1; }
 grep -q '@font-face' document/latex/theme.css || { echo "FAIL LaTeX has no @font-face" >&2; fail=1; }
 grep -q '@font-face' document/latex-dark/theme.css || { echo "FAIL LaTeX Dark has no @font-face" >&2; fail=1; }
+for theme in ibm-documentation ibm-documentation-light ibm-documentation-dark; do
+  grep -q 'font-family: "IBM Plex Math"' "document/$theme/theme.css" || { echo "FAIL $theme has no IBM Plex Math @font-face" >&2; fail=1; }
+  grep -q -- '--font-math: "IBM Plex Math"' "document/$theme/theme.css" || { echo "FAIL $theme does not select IBM Plex Math for math" >&2; fail=1; }
+done
 grep -q '@font-face' document/vellum/theme.css || { echo "FAIL Vellum has no @font-face" >&2; fail=1; }
 grep -q 'unicode-range' document/vellum/theme.css || { echo "FAIL Vellum Mincho is not split by unicode-range" >&2; fail=1; }
 

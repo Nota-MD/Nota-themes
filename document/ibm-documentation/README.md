@@ -4,6 +4,7 @@ The standard Nota documentation theme for IBM Documentation. It draws on the tec
 
 - IBM Plex Sans SC offline Chinese body text
 - IBM Plex Mono offline code font
+- IBM Plex Math offline formula font
 - IBM Carbon blue links and interactive accent colors
 - Clear heading hierarchy and thin borders
 - Light gray code blocks, table headers, and auxiliary areas
@@ -23,8 +24,9 @@ This theme ships with the following IBM Plex font files:
 
 - IBM Plex Sans SC Regular, SemiBold, Bold
 - IBM Plex Mono Regular
+- IBM Plex Math Regular
 
-The fonts come from IBM's official `IBM/plex` project, corresponding to the npm packages `@ibm/plex-sans-sc@1.1.0` and `@ibm/plex-mono@2.5.0`. The fonts are distributed under the SIL Open Font License 1.1, and the license text is located in `assets/fonts/`.
+The fonts come from IBM's official `IBM/plex` project, corresponding to the npm packages `@ibm/plex-sans-sc@1.1.0`, `@ibm/plex-mono@2.5.0`, and `@ibm/plex-math@1.1.0`. The fonts are distributed under the SIL Open Font License 1.1, and the license text is located in `assets/fonts/`.
 
 `assets/fonts/SHA256SUMS` is used to verify the integrity of the font files.
 

@@ -41,6 +41,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "IBM Plex Math";
+  src: url("assets/fonts/IBMPlexMath-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   --doc-bg: #ffffff;
   --doc-fg: #161616;
@@ -63,6 +71,8 @@
     "Microsoft YaHei", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas,
     "Liberation Mono", monospace;
+  --font-math: "IBM Plex Math", "Cambria Math", "STIX Two Math",
+    "Latin Modern Math", serif;
   --doc-font-size: 1em;
   --doc-line-height: 1.72;
   --doc-h-weight: 600;
