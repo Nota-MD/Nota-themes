@@ -54,6 +54,9 @@ grep -q '@font-face' ui/adwaita/theme.css || { echo "FAIL Adwaita has no @font-f
 grep -q '@font-face' ui/carbon/theme.css || { echo "FAIL Carbon has no @font-face" >&2; fail=1; }
 grep -q '@font-face' document/latex/theme.css || { echo "FAIL LaTeX has no @font-face" >&2; fail=1; }
 grep -q '@font-face' document/latex-dark/theme.css || { echo "FAIL LaTeX Dark has no @font-face" >&2; fail=1; }
+for theme in latex-light latex-dark; do
+  grep -q '@font-face' "document/$theme/theme.css" || { echo "FAIL $theme has no @font-face" >&2; fail=1; }
+done
 for theme in ibm-documentation ibm-documentation-light ibm-documentation-dark; do
   grep -q 'font-family: "IBM Plex Math"' "document/$theme/theme.css" || { echo "FAIL $theme has no IBM Plex Math @font-face" >&2; fail=1; }
   grep -q -- '--font-math: "IBM Plex Math"' "document/$theme/theme.css" || { echo "FAIL $theme does not select IBM Plex Math for math" >&2; fail=1; }

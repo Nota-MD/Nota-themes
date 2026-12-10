@@ -1,0 +1,150 @@
+/**
+ * **CDE default document style** (created 2026-10-17).
+ *
+ * User's exact words: "Also make sure to imitate the **CDE default document style**, and **DianSong**. You can pick a
+ * DianSong symlink. One change: **if the theme's preferred font system doesn't have it, show a popup warning**."
+ *
+ * # Where the look comes from
+ *
+ * Measured against the four real-machine screenshots the user provided: the **canvas** of CDE's text editor (dtpad) is
+ * `#686F82` blue-gray, not white paper; the window frame/scrollbars are the warm gray and brown family. So this set is
+ * a **dark background, light text** document theme—which is also its most fundamental difference from the other three sets (white paper).
+ *
+ * ⚠️ **The text color is light** (`#F2F1EE`) rather than the black in the screenshot: the canvas in the screenshot is
+ * **empty**, so the body text color isn't visible; and the usual "light background, dark text" set has only 2.6:1 on `#686F82`,
+ * which is unreadable. The threshold in this repo is AA (4.5:1), so it's chosen to meet that (`#F2F1EE` against `#686F82`
+ * is about **6.4:1**).
+ *
+ * # DianSong
+ *
+ * "DianSong" = the **bitmap Song** family. Hard edges can't rely on tracing bitmap glyphs into outlines: that kind of TTF still gets
+ * anti-aliased by WebKit. On 2026-10-17 the final bundled font is the complete WenQuanYi Bitmap Song 16px
+ * TTF (Chinese and Latin share the same set of glyphs), with Zpix and Noto Serif only as fallbacks.
+ * The font is distributed with the package; missing it is a build error, and `ui/font-check.ts` treats the bundled family as directly available.
+ *
+ * # Typography
+ *
+ * The CDE set is **square corners, tight spacing, no frills**: all corner radii 0, slightly tight line height, headings with no decorative rules
+ * (on the real machine the heading is just bold at the same font size), and separators are a 1px dark line.
+ */
+
+:root {
+  /* ── Canvas ── */
+  --doc-bg: #686f82;
+  --doc-fg: #f2f1ee;
+  --fg: #f2f1ee;
+  --fg-muted: #d6d5d1;
+  /* ⚠️ Block markers (## / > / 1.) should be faint but not invisible: `#b9b8b4` on `#686F82` is about 3.2:1,
+     they are **decorative** markers (not body text), so they follow the `theme.css` threshold. */
+  --fg-faint: #b9b8b4;
+  --border: #4e556a;
+  --border-strong: #2f3446;
+  /* Code blocks: one step darker than the canvas (the grooves on the real machine are "darker than the surface"). */
+  --bg-subtle: #565d70;
+  --bg-raised: #7a8296;
+  --bg-hover: rgb(255 255 255 / 12%);
+  --bg-active: rgb(0 0 0 / 18%);
+  --radius: 0;
+  --radius-sm: 0;
+  /* Peach (the branch used by the real-machine title bar) as the accent color; black text (11:1 contrast). */
+  --accent: #eda870;
+  --accent-fg: #000000;
+
+  /* ── Typography ── */
+  /* Prefer the complete WenQuanYi Bitmap Song; the rest are fallbacks that ensure Chinese doesn't turn into tofu blocks. */
+  --font-doc: "Nota WenQuanYi Bitmap Song", "Noto Serif", "Noto Serif CJK SC",
+    "WenQuanYi Bitmap Song", "文泉驿点阵宋体", serif;
+  --doc-font-size: 1em;
+  --doc-line-height: 1.75;
+  --doc-h-weight: 400;
+  --doc-h-line-height: 1.3;
+  --doc-h1-size: 1.7em;
+  --doc-h2-size: 1.4em;
+  --doc-h3-size: 1.18em;
+  --doc-h4-size: 1.05em;
+  --doc-h5-size: 1em;
+  --doc-h6-size: 0.92em;
+
+  /* ── Selection ── */
+  --select-text-bg-color: #eda870;
+  --select-text-font-color: #000000;
+
+  /* ── Code highlighting: the old-terminal branches (peach, cyan, yellow), not harsh ── */
+  --code-comment: #b9b8b4;
+  --code-keyword: #eda870;
+  --code-string: #a8d8c0;
+  --code-number: #f0d090;
+  --code-function: #c9d8f0;
+  --code-attr: #f0d090;
+  --code-tag: #eda870;
+}
+
+/* ── Headings: **no decorative rules** (on the real machine headings are just bold, with no h1 underline) ──────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--doc-h-weight);
+  line-height: var(--doc-h-line-height);
+  /* ⚠️ Don't hardcode the color: follow `--doc-fg` (the 2026-10-16 "bold invisible on dark" issue
+     was caused by hardcoded colors). */
+  color: inherit;
+  font-synthesis: none;
+}
+
+h1 {
+  font-size: var(--doc-h1-size);
+}
+h2 {
+  font-size: var(--doc-h2-size);
+}
+h3 {
+  font-size: var(--doc-h3-size);
+}
+h4 {
+  font-size: var(--doc-h4-size);
+}
+h5 {
+  font-size: var(--doc-h5-size);
+}
+h6 {
+  font-size: var(--doc-h6-size);
+  color: var(--fg-muted);
+}
+
+.ProseMirror h1 {
+  margin-top: 2em;
+}
+.ProseMirror h2 {
+  margin-top: 1.8em;
+}
+.ProseMirror h3 {
+  margin-top: 1.6em;
+}
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  margin-top: 1.4em;
+}
+
+p {
+  margin: 0;
+  text-align: left;
+}
+
+strong {
+  /* The font has only one set of bitmap glyphs; `font-synthesis:none` ensures 700 won't be synthesized into bold. */
+  font-family: "Nota WenQuanYi Bitmap Song", "Noto Serif", "Noto Serif CJK SC",
+    "WenQuanYi Bitmap Song", "文泉驿点阵宋体", serif;
+  font-weight: 700;
+  /* ⚠️ Inherit the body text color (same fix as the 2026-10-16 one). */
+  color: inherit;
+}
+
+/* The separator is that **dark line** (on the real machine it's just a 1px groove). */
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+}

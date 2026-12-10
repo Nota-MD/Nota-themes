@@ -64,18 +64,28 @@ use Minimal. The application itself still keeps the two theme axes independent.
 
 | Theme | File |
 |---|---|
-| Adwaita | [`document/adwaita/theme.css`](document/adwaita/theme.css) |
+| Adwaita (adaptive) | [`document/adwaita/theme.css`](document/adwaita/theme.css) |
+| Adwaita Light | [`document/adwaita-light/theme.css`](document/adwaita-light/theme.css) |
 | Adwaita Dark | [`document/adwaita-dark/theme.css`](document/adwaita-dark/theme.css) |
-| Minimal | [`document/minimal/theme.css`](document/minimal/theme.css) |
+| Minimal (adaptive) | [`document/minimal/theme.css`](document/minimal/theme.css) |
+| Minimal Light | [`document/minimal-light/theme.css`](document/minimal-light/theme.css) |
 | Minimal Dark | [`document/minimal-dark/theme.css`](document/minimal-dark/theme.css) |
-| LaTeX | [`document/latex/theme.css`](document/latex/theme.css) |
+| LaTeX (adaptive) | [`document/latex/theme.css`](document/latex/theme.css) |
+| LaTeX Light | [`document/latex-light/theme.css`](document/latex-light/theme.css) |
 | LaTeX Dark | [`document/latex-dark/theme.css`](document/latex-dark/theme.css) |
-| CDE-inspired | [`document/cde/theme.css`](document/cde/theme.css) |
-| CDE Solaris | [`document/cde-solaris/theme.css`](document/cde-solaris/theme.css) |
-| Vellum | [`document/vellum/theme.css`](document/vellum/theme.css) |
-| GitHub | [`document/github/theme.css`](document/github/theme.css) |
+| CDE-inspired (adaptive) | [`document/cde/theme.css`](document/cde/theme.css) |
+| CDE-inspired Light | [`document/cde-light/theme.css`](document/cde-light/theme.css) |
+| CDE-inspired Dark | [`document/cde-dark/theme.css`](document/cde-dark/theme.css) |
+| CDE Solaris (adaptive) | [`document/cde-solaris/theme.css`](document/cde-solaris/theme.css) |
+| CDE Solaris Light | [`document/cde-solaris-light/theme.css`](document/cde-solaris-light/theme.css) |
+| CDE Solaris Dark | [`document/cde-solaris-dark/theme.css`](document/cde-solaris-dark/theme.css) |
+| Vellum (adaptive) | [`document/vellum/theme.css`](document/vellum/theme.css) |
+| Vellum Light | [`document/vellum-light/theme.css`](document/vellum-light/theme.css) |
+| Vellum Dark | [`document/vellum-dark/theme.css`](document/vellum-dark/theme.css) |
+| GitHub (adaptive) | [`document/github/theme.css`](document/github/theme.css) |
+| GitHub Light | [`document/github-light/theme.css`](document/github-light/theme.css) |
 | GitHub Dark | [`document/github-dark/theme.css`](document/github-dark/theme.css) |
-| IBM Documentation | [`document/ibm-documentation/theme.css`](document/ibm-documentation/theme.css) |
+| IBM Documentation (adaptive) | [`document/ibm-documentation/theme.css`](document/ibm-documentation/theme.css) |
 | IBM Documentation Light | [`document/ibm-documentation-light/theme.css`](document/ibm-documentation-light/theme.css) |
 | IBM Documentation Dark | [`document/ibm-documentation-dark/theme.css`](document/ibm-documentation-dark/theme.css) |
 

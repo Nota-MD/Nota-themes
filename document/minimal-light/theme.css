@@ -1,0 +1,304 @@
+/*
+ * "Minimal" — white background, serif body text, thin square-cornered frames. The **first** of the three built-in themes (first menu item).
+ *
+ * One of the three themes the user named on 2026-09-26; their exact words were "minimal (white Serif literary, thin-line square corners)".
+ * All four traits live in properties, not vibes:
+ *
+ *   · **White**      `--doc-bg: #ffffff`; the code-block layers only go down to `#ededed`–`#f7f7f7`
+ *                  (code block `#f7f7f7`, inline code `#f2f2f2`, the button row above blocks `#ededed`)
+ *   · **Serif**    `--font-doc` uses a serif stack: Latin falls to Georgia first, Chinese to Noto Serif CJK
+ *   · **Thin square corners** `--radius` / `--radius-sm` are both **0**; all frames are 1px
+ *                  (**divider is the exception** — that one is 2px, it has to stand out among full-screen thin lines)
+ *   · **Whitespace**      body line-height 1.9, heading top margin 1.5–2.4em (see the heading section below)
+ *
+ * # Three conventions for writing document themes (the other two follow these too)
+ *
+ * ① **No scope prefix.** This file is written as plain document CSS; on injection
+ *    `src/styles/doc-theme.ts` attaches every selector under the editor area: `h1` here
+ *    is actually `.editor-pane h1`. **Don't write `.editor-pane` or `#xxx` here** —
+ *    that would bypass that unified guard.
+ * ② **Don't define UI variables** (UI fonts, sidebar/topbar dimensions, popover shadows, the `--ui-*` batch).
+ *    `themes.rs` has a regression gate (`内置主题不碰界面变量`) that errors out on the spot.
+ *    ⚠️ Don't even write those variable names verbatim **in comments** — that gate checks
+ *    `contains()` line by line, and a match in a comment counts too (hit this once while writing this file).
+ * ③ **Each theme ships its own `--code-*`**: the code-block background is chosen by the theme; reusing the UI set
+ *    would produce "light background with light text".
+ *
+ * A document theme has just two parts:
+ *   ① **Change tokens** in `:root` — paper, borders, radius, code-block background, selection color, body
+ *      font and line-height. The editor skeleton (`editor.css`) consumes this batch, so changing tokens swaps
+ *      the skeleton too, without fighting `editor.css` over selector specificity;
+ *   ② Write the typography `editor.css` **doesn't already cover** — headings, links, quotes, lists,
+ *      tables, dividers.
+ *
+ * # ⚠️ Block spacing is not the theme's job: to change it you must write `.ProseMirror`
+ *
+ * In `editor.css`, `.editor-mount .ProseMirror > * + * { margin-top: 0.85em }`
+ * has specificity **(0,2,0)** (`*` contributes no specificity; there are only two classes there), while the theme's bare
+ * selectors top out at (0,1,2) — **can't beat it**. So writing `h1 { margin-top: 2em }` in a theme
+ * is dead code: the effective value is still that 0.85em, and block spacing is identical throughout.
+ * This file writes `.ProseMirror xxx` in only two places — **heading top margin** and **divider outer margin**:
+ * it **still gets `.editor-pane` attached by the guard** (the guard only lets through selectors containing `.editor-pane`,
+ * see `doc-theme.ts` file header item 1), specificity becomes (0,2,1), just enough to beat that rule;
+ * works both in the UI and via "export with styles". Everywhere else, write bare.
+ */
+
+:root {
+  /* ── Paper ── */
+  --doc-bg: #ffffff;
+  --doc-fg: #1a1a1a;
+  --fg: #1a1a1a;
+  --fg-muted: #55565a;
+  /* Color of block markers (## / > / 1.) and task-item checkboxes: faint, but must not be invisible.
+     ⚠️ `#767676` on white paper is 4.54:1 — just clears WCAG AA. **Don't lower it**:
+     `theme.css` set that line as the threshold for the UI's `--fg-faint` tier (it says there
+     "unreadable isn't subtle design, it's a failure"); document themes have no reason to be looser. */
+  --fg-faint: #767676;
+  -- border: #c8c8c8; /* Table and code-block frames use it — **don't lighten**: the 1px line is this theme's skeleton */ **don't lighten**: the 1px line is this theme's skeleton */
+  --border-strong: #8f9095;
+  -- bg-subtle: #f7f7f7; /* Code-block background */ck background */
+  -- bg-raised: #ededed; /* Background of the button row at the code block's top-right */he button row at the code block's top-right */
+  --bg-hover: rgba(0, 0, 0, 0.05);
+  --bg-active: rgba(0, 0, 0, 0.09);
+  -- radius: 0; /* ⚠️ Square corners are in this theme's name ("thin-line square corners"); don't casually add rounding */me's name ("thin-line square corners"); don't casually add rounding */
+  --radius-sm: 0;
+  -- accent: #1a1a1a; /* Accent is ink: the task-item check is white on black, the most "minimal" tier */eck is white on black, the most "minimal" tier */
+  --accent-fg: #ffffff;
+
+  /* ── Typography ── */
+  --font-doc: Georgia, "Iowan Old Style", "Palatino Linotype", "Noto Serif CJK SC",
+    "Source Han Serif SC", "Songti SC", "Times New Roman", serif;
+  --doc-font-size: 1.06em;
+  --doc-line-height: 1.9;
+  /* Six heading sizes + weight/line-height. ⚠️ `h1`~`h6` below **read from here**
+     (not each writing its own values): one set of values, one copy.
+     ⚠️ **Since 2026-09-30 `marks.css` no longer reads this variable group**: there used to be a
+     `.nota-lax-heading` (making the loose tier `#你好`'s body text use heading sizes), overturned by the user's
+     same-day remark "Enter turns it into a heading" — now "no Enter just bolds, Enter makes a real
+     heading block", and real heading blocks use exactly `h1`~`h6` below. See `editor/heading-on-enter.ts`
+     file header "what this version overturned".
+     ⚠️ Unit is `em`, base is **body text** (`h1`'s parent is `.ProseMirror`),
+     so when copied onto text in a paragraph it computes **identically**. */
+  --doc-h-weight: 600;
+  --doc-h-line-height: 1.3;
+  --doc-h1-size: 1.9em;
+  --doc-h2-size: 1.45em;
+  --doc-h3-size: 1.2em;
+  --doc-h4-size: 1.06em;
+  --doc-h5-size: 1em;
+  --doc-h6-size: 0.92em;
+
+  /* ── Selected text ── */
+  --select-text-bg-color: #dcdcdc;
+  --select-text-font-color: #1a1a1a;
+
+  /* -- Code highlighting: near-monochrome (keep the literary path free of garish colors), but the seven tiers must remain distinguishable -- */
+  --code-comment: #9a9a9a;
+  --code-keyword: #1a1a1a;
+  --code-string: #4a6b52;
+  --code-number: #6b4a2a;
+  --code-function: #3a4a6b;
+  --code-attr: #6b4a2a;
+  --code-tag: #3a4a6b;
+}
+
+/* -- Headings ---------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--doc-h-weight);
+  line-height: var(--doc-h-line-height);
+  color: #000000;
+}
+
+/* The thin line under h1 marks "where this piece begins" and is the only line in the heading hierarchy.
+   WARNING: use `--border-strong` (3.19:1) instead of `--fg`: it is a **thin line**, not a divider
+   -- the divider (`hr`) is the near-black one; do not conflate the two weights;
+   also do not use `--border` (1.67:1), which is barely a gray shadow on white paper. */
+h1 {
+  font-size: var(--doc-h1-size);
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+h2 {
+  font-size: var(--doc-h2-size);
+}
+
+h3 {
+  font-size: var(--doc-h3-size);
+}
+
+h4 {
+  font-size: var(--doc-h4-size);
+}
+
+h5 {
+  font-size: var(--doc-h5-size);
+}
+
+h6 {
+  font-size: var(--doc-h6-size);
+  color: var(--fg-muted);
+}
+
+/* Top margin for headings. WARNING: why `.ProseMirror` is included: see the file header -- without it,
+   these rules are dead code, and the hierarchy cue "headings sit farther from the previous paragraph" never appears. */
+.ProseMirror h1 {
+  margin-top: 2.4em;
+}
+.ProseMirror h2 {
+  margin-top: 2em;
+}
+.ProseMirror h3 {
+  margin-top: 1.7em;
+}
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  margin-top: 1.5em;
+}
+
+/* -- Body and inline --------------------------------------------------- */
+
+/* WARNING: `margin: 0`: the gap between paragraphs is provided uniformly by the `> * + *` (0.85em)
+   from `editor.css`; the theme does not interfere -- splitting it across both places would make spacing vary with "which rule has higher specificity".
+   `text-align: left` is explicit: without it, the inherited alignment leaks in extremely narrow columns. */
+p {
+  margin: 0;
+  text-align: left;
+}
+
+/* Links: **no accent color**, just body color + an underline (like footnote links in books).
+   hover only changes the underline color, **not the weight** -- changing weight makes the whole line jump 1px horizontally. */
+a {
+  color: var(--fg);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+a:hover {
+  border-bottom-color: var(--fg);
+}
+
+strong {
+  font-weight: 700;
+  /* WARNING: **no color** (previously `#000000`, changed 2026-10-16) -- see the file header rule
+     "do not hardcode colors": the dark variant only overrides `h1..h6`, and this rule was left outside, so on dark paper
+     bold text was **black on black and invisible** (that was the user's screenshot).
+     `inherit` uses the body color (`--doc-fg`); in light mode it is nearly indistinguishable from the old `#000`,
+     and in dark mode it automatically brightens. */
+  color: inherit;
+}
+
+em {
+  font-style: italic;
+}
+
+del {
+  color: var(--fg-muted);
+}
+
+/* Inline code. `code` inside code blocks is handled by `editor.css` (higher specificity) and will not be affected. */
+code {
+  padding: 0.12em 0.34em;
+  border-radius: var(--radius-sm);
+  background: #f2f2f2;
+  color: var(--fg);
+  font-size: 0.92em;
+}
+
+/* -- Blockquote -------------------------------------------------------- */
+
+/* A 3px ink line on the left + text color one step darker. WARNING: **no background color**: another gray layer on white paper
+   would make it "look the same" as code blocks, and these two must be distinguishable at a glance in this minimalist set.
+   WARNING: the **left and right values in `margin: 1.2em 0` are required**: without them, the browser UA rule
+   `blockquote { margin: 1em 40px }` applies, indenting the left line by 40px and misaligning it with the body text and
+   `hr`'s left edge (the top-margin half is still handled by `> * + *` in `editor.css`). */
+blockquote {
+  margin: 1.2em 0;
+  padding: 0.6em 0 0.6em 1.1em;
+  border-left: 3px solid var(--fg);
+  color: var(--fg-muted);
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+/* -- Lists ------------------------------------------------------------- */
+
+ul,
+ol {
+  padding-left: 1.5em;
+}
+
+li::marker {
+  color: var(--fg-faint);
+}
+
+/* -- Divider -----------------------------------------------------------
+ *
+ * The user's 2026-09-26 complaint called it out: "dividers and such are not distinct enough". The original six sets
+ * used `1px solid var(--border)`, and in light mode `--border` is only 8% black
+ * (see the "do not push it lower" note in `theme.css`) -- nearly invisible on white paper. Three changes here:
+ *
+ *   - **Color**: use body color (`--fg`, 17.4:1 on white paper), not `--border`;
+ *   - **Weight**: 2px (1px becomes semi-transparent under scaling/high-DPI);
+ *   - **Spacing**: `margin: 2.4em 0`, WARNING: `.ProseMirror` is required, otherwise like the heading rules
+ *     it is dead code (see file header).
+ *
+ * WARNING: **do not write `width`**: `hr` is a block-level element and already spans the full line; a hardcoded width
+ * would mismatch when the body column width changes (the user reported "only a short segment is drawn on the left"; cause not yet found --
+ * rather than guessing with `width`, keep the default block-level behavior).
+ * `display: block` is explicit: this rule also guards against the odd issue above.
+ */
+hr {
+  display: block;
+  height: 0;
+  border: 0;
+  border-top: 2px solid var(--fg);
+}
+
+.ProseMirror hr {
+  margin: 2.4em 0;
+}
+
+/* -- Tables ------------------------------------------------------------ */
+
+/* WARNING: **do not write `width: 100%`** here: table width is determined by `prosemirror-tables`'s inline style,
+   and writing it in the theme has no effect (see the measured notes in the `editor.css` table section).
+   To get "full width" you would have to fight its inline style, at the cost of column-resize distortion -- not the theme's job. */
+table {
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+th,
+td {
+  padding: 0.55em 0.8em;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+/* Header gets only a bottom gray, no alternating row background: in the thin-line box style, grid lines already separate rows;
+   adding zebra stripes would be noisy. (Zebra stripes belong to the Adwaita set.) */
+th {
+  background: #f7f7f7;
+  color: #000000;
+  font-weight: 700;
+}
+
+/* WARNING: `video` and `img` are parallel (2026-09-28, image syntax pointing to the video player):
+   the editor's player styles live in `src/styles/video.css`, while the **export** path strips
+   all class names starting with `nota-` (`editor/export.ts`); videos there only recognize element selectors
+   -- so the size rule must also be written in the **document theme**. All three themes have this rule. */
+img,
+video {
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+}

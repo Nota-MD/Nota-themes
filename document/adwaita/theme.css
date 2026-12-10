@@ -276,3 +276,53 @@ video {
   border-radius: var(--radius-sm);
   max-width: 100%;
 }
+
+@media (prefers-color-scheme: dark) {
+  /*
+   * "Adwaita" **dark variant** (2026-10-16).
+   *
+   * ⚠️ This is a **color patch**, not a complete theme — the composition method and rationale are documented
+   * at the top of `themes/dark/minimal.css` (`themes.rs` combines the two `concat!`).
+   *
+   * ⚠️ Colors are taken from **GNOME's official Adwaita Dark** palette (`#242424` / `#ffffff` /
+   * `#3584e4` are its own values): since this set is named Adwaita, the dark variant
+   * should be **that**, not "some nice-looking dark theme". When users switch between the two variants,
+   * they should recognize it as the light/dark pair of the same theme.
+   */
+  :root {
+    --doc-bg: #242424;
+    --doc-fg: #ffffff;
+    --fg: #ffffff;
+    --fg-muted: #b9b9b9;
+    --fg-faint: #929292;
+    --border: #3d3d3d;
+    --border-strong: #5e5e5e;
+    --bg-subtle: #2e2e2e;
+    --bg-raised: #393939;
+    --bg-hover: rgba(255, 255, 255, 0.08);
+    --bg-active: rgba(255, 255, 255, 0.12);
+    /* ⚠️ The accent color is **not** flipped to light blue: in Adwaita Dark that blue is still `#3584e4`
+       (it stays bright enough in dark mode); flipping it lighter would make it look unlike this set. */
+    --accent: #3584e4;
+    --accent-fg: #ffffff;
+    --select-text-bg-color: #1d5a9e;
+    --select-text-font-color: #ffffff;
+    --code-comment: #8b8f94;
+    --code-keyword: #f29cbc;
+    --code-string: #6fd08c;
+    --code-number: #f5b26b;
+    --code-function: #b9a3f5;
+    --code-attr: #f5b26b;
+    --code-tag: #71c7f0;
+  }
+
+  /* The light variant hardcodes `color: #16191c` for these six. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #ffffff;
+  }
+}

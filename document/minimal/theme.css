@@ -302,3 +302,57 @@ video {
   border-radius: var(--radius-sm);
   max-width: 100%;
 }
+
+@media (prefers-color-scheme: dark) {
+  /*
+   * "Minimal" **dark variant** (2026-10-16).
+   *
+   * ⚠️⚠️ **This is not a complete theme; it is a color patch layered on top of the light variant**:
+   * typography (serif, line height, square corners, heading sizes) all lives in `themes/minimal.css`; only colors change here.
+   * The backend **concatenates** the two and sends them to the frontend — the rule in `themes.rs`
+   * `concat!(include_str!("minimal.css"), include_str!("dark/minimal.css"))`.
+   * So: **change typography in the light variant, change colors here**; do not rewrite font sizes/fonts here.
+   *
+   * ⚠️ Why a separate file is required instead of "letting dark auto-invert": colors are **chosen**, not computed
+   * — after flipping white-on-black to black-on-white, the intermediate colors in `--border` and `--code-string`
+   * all turn into a muddy gray blob (contrast is lost). Every value here was re-picked so it remains legible on dark paper.
+   *
+   * ⚠️ **The heading `color: #000000` must be overridden here**: the light variant hardcodes pure black on `h1,h2,h3…`
+   * (that is its design: black ink on paper); on dark paper that becomes **black text on a black background** —
+   * that is the root cause of "headings disappear when the theme goes dark".
+   */
+  :root {
+    --doc-bg: #17181b;
+    --doc-fg: #d7d6d2;
+    --fg: #d7d6d2;
+    --fg-muted: #a3a29e;
+    --fg-faint: #83827f;
+    --border: #3a3c41;
+    --border-strong: #5b5e65;
+    --bg-subtle: #1f2126;
+    --bg-raised: #292c31;
+    --bg-hover: rgba(255, 255, 255, 0.06);
+    --bg-active: rgba(255, 255, 255, 0.1);
+    --accent: #d7d6d2;
+    --accent-fg: #17181b;
+    --select-text-bg-color: #3a4250;
+    --select-text-font-color: #ffffff;
+    --code-comment: #6f7076;
+    --code-keyword: #d7d6d2;
+    --code-string: #8fbf9a;
+    --code-number: #d1a97a;
+    --code-function: #9db4dd;
+    --code-attr: #d1a97a;
+    --code-tag: #9db4dd;
+  }
+
+  /* The light variant hardcodes `color: #000000` on these six (see the last item in the file header). */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #f2f1ee;
+  }
+}

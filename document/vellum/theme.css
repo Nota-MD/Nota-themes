@@ -323,3 +323,63 @@ video {
 .nota-code-preview {
   --vg-paper: var(--doc-bg);
 }
+
+@media (prefers-color-scheme: dark) {
+  /* Vellum dark palette: charcoal paper, warm manuscript ink, and muted rubric red. */
+  :root {
+    --doc-bg: #211e1b;
+    --doc-fg: #eee5d5;
+    --fg: #eee5d5;
+    --fg-muted: #c2b7a5;
+    --fg-faint: #9f9485;
+    --border: #51483d;
+    --border-strong: #806044;
+    --bg-subtle: #302a24;
+    --bg-raised: #3a322a;
+    --bg-hover: rgb(255 248 235 / 8%);
+    --bg-active: rgb(255 248 235 / 14%);
+    --accent: #e08b70;
+    --accent-fg: #241a16;
+    --select-text-bg-color: #8b3026;
+    --select-text-font-color: #fff8eb;
+    --mark-bg: #6b5526;
+    --mark-fg: #fff1b8;
+    --code-comment: #a99b88;
+    --code-keyword: #e09a82;
+    --code-string: #8fc19a;
+    --code-number: #d8b176;
+    --code-function: #b9a5d5;
+    --code-attr: #d8b176;
+    --code-tag: #91c3c8;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #eee5d5;
+  }
+
+  code {
+    background: #302a24;
+  }
+
+  blockquote {
+    border-left-color: #a67c52;
+  }
+
+  li::marker {
+    color: #e08b70;
+  }
+
+  table {
+    border-top-color: #806044;
+    border-bottom-color: #806044;
+  }
+
+  th {
+    border-bottom-color: #685743;
+  }
+}

@@ -1,0 +1,278 @@
+/*
+ * "Adwaita" — follows the **style direction** of GNOME's native theme: light, system sans-serif,
+ * restrained rounded corners, layering via grayscale rather than lines.
+ *
+ * # ⚠️ This CSS is **hand-written**, not copied
+ *
+ * libadwaita / Adwaita's stylesheet is LGPL-3; shipping it with the package is infringement (the
+ * "no bundled third-party themes" rule in the `themes.rs` file header). So here: **no**
+ * color value or rule is copied from it — only its **direction** is followed with an own light scheme
+ * — white paper, near-black body text, light gray layering, one restrained blue as accent. Recognizable
+ * as that flavor, but not a single line is theirs. To change colors, edit `:root` below; don't look elsewhere for "original values".
+ *
+ * ⚠️ Light **only**: the user didn't ask for dark, and the three built-in themes must match in
+ * light/dark for comparison (dark would be a separate set; the checklist in `themes.rs` stays the same).
+ *
+ * # Conventions
+ *
+ * Identical to `minimal.css` (no scope prefix, no UI variables, each set carries its own
+ * `--code-*`); the text and rationale for those three are in the `minimal.css` file header, not repeated here
+ * — including the reminder "don't write UI variable names even in comments".
+ * Only this set's unique rule is added:
+ *
+ * **Block spacing and heading top margin**: bare selectors can't beat `editor.css`'s `> * + *`
+ * (specificity 0,2,0), so the heading top margin and `hr` margin are written as `.ProseMirror xxx`
+ * — the guard still attaches `.editor-pane`. Rationale also in the `minimal.css` file header.
+ */
+
+:root {
+  /* ── Paper: white background + grayscale layering (layering via background, not lines) ── */
+  --doc-bg: #ffffff;
+  --doc-fg: #24272a;
+  --fg: #24272a;
+  --fg-muted: #565a60;
+  /* Block markers (## / > / 1.) and task item boxes: one step lighter than muted, but still legible.
+     `#71757b` is 4.63:1 on white paper, passes WCAG AA — threshold origin in the `minimal.css`
+     comment at `--fg-faint`; consistent across all three sets. */
+  --fg-faint: #71757b;
+  --border: #d6d6d6;
+  --border-strong: #b0b0b0;
+  -- bg-subtle: #f4f4f3; /* code block background: one step below paper */round: one step below paper */
+  -- bg-raised: #e9e9e8; /* code block top-right button row: one step lower */ht button row: one step lower */
+  --bg-hover: rgba(0, 0, 0, 0.05);
+  --bg-active: rgba(0, 0, 0, 0.09);
+  /* ⚠️ "Appropriate rounding" is just these two: 8 / 5 — visibly round, but not bubble-like.
+     Don't go above 12px — that's card rounding; inline boxes don't need it. */
+  --radius: 8px;
+  --radius-sm: 5px;
+  -- accent: #2670c4; /* own blue (white text on it is exactly 5.0:1, passes AA's 4.5) */ly 5.0:1, passes AA's 4.5) */
+  --accent-fg: #ffffff;
+
+  /* ── Typography ── */
+  /* Adwaita's body text is **sans-serif** (GNOME UI and docs use no serif),
+     so this is the opposite of "Minimal" and "LaTeX". System fonts first, Chinese falls back to Noto Sans. */
+  --font-doc: system-ui, "Cantarell", "Noto Sans CJK SC", "Source Han Sans SC",
+    "PingFang SC", "Microsoft YaHei", sans-serif;
+  --doc-font-size: 1.02em;
+  --doc-line-height: 1.75;
+  /* Six heading sizes + weight/line-height. ⚠️ `h1`~`h6` below **read from here**:
+     one set of values, only one copy.
+     ⚠️ **As of 2026-09-30 `marks.css` no longer reads these variables**: it previously had a
+     `.nota-lax-heading` (making loose-mode `#你好` body text use heading sizes), overturned by the user's
+     same-day "Enter becomes a heading" — now "no Enter = bold only, Enter = real heading block",
+     and real heading blocks use `h1`~`h6` below. See `editor/heading-on-enter.ts`
+     file header "what this version overturned".
+     ⚠️ `em`'s baseline is **body text** (`h1`'s parent is `.ProseMirror`); copied into a paragraph
+     the text computes identically. ⚠️ This set's headings are **700** (the other two are 600). */
+  --doc-h-weight: 700;
+  --doc-h-line-height: 1.3;
+  --doc-h1-size: 1.8em;
+  --doc-h2-size: 1.45em;
+  --doc-h3-size: 1.22em;
+  --doc-h4-size: 1.08em;
+  --doc-h5-size: 1em;
+  --doc-h6-size: 0.92em;
+
+  /* ── Selection ── */
+  --select-text-bg-color: #cfe0f5;
+  --select-text-font-color: #14171a;
+
+  /* ── Code highlighting: own set, dark + low saturation, doesn't clash with the grays above ── */
+  --code-comment: #6e7175;
+  --code-keyword: #9c2a5c;
+  --code-string: #1f6b3a;
+  --code-number: #8a4b00;
+  --code-function: #5b3fa8;
+  --code-attr: #8a4b00;
+  --code-tag: #1a6488;
+}
+
+/* ── Headings ─────────────────────────────────────────────────────────────── */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--doc-h-weight);
+  line-height: var(--doc-h-line-height);
+  color: #16191c;
+}
+
+/* The light gray line under h1 is this set's only "heading decoration". ⚠️ Use `--border-strong`
+   (2.17:1) not `--border` (1.45:1): the latter is just a gray shadow on white paper,
+   and this line's job is exactly "make h1 and h2 distinguishable at a glance" (`--fg` is too heavy). */
+h1 {
+  font-size: var(--doc-h1-size);
+  padding-bottom: 0.32em;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+h2 {
+  font-size: var(--doc-h2-size);
+}
+
+h3 {
+  font-size: var(--doc-h3-size);
+}
+
+h4 {
+  font-size: var(--doc-h4-size);
+}
+
+h5 {
+  font-size: var(--doc-h5-size);
+}
+
+h6 {
+  font-size: var(--doc-h6-size);
+  color: var(--fg-muted);
+}
+
+/* Heading top margin. ⚠️ `.ProseMirror`'s origin in the `minimal.css` file header:
+   without it, it's dead code; heading-to-body spacing would equal paragraph spacing at 0.85em. */
+.ProseMirror h1 {
+  margin-top: 2em;
+}
+.ProseMirror h2 {
+  margin-top: 1.8em;
+}
+.ProseMirror h3 {
+  margin-top: 1.6em;
+}
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  margin-top: 1.4em;
+}
+
+/* ── Body and inline ───────────────────────────────────────────────────────── */
+
+p {
+  margin: 0;
+  text-align: left;
+}
+
+/* Links: in GNOME docs links are "accent color + underline". Use `text-decoration`
+   not `border-bottom` — it takes no box, so line height or width doesn't shift. */
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+strong {
+  font-weight: 700;
+  /* ⚠️ No color (was `#16191c`, changed 2026-10-16, same as `minimal.css`):
+     hardcoded colors become "black text on dark background" in dark mode, and the dark patch only covers the six headings. */
+  color: inherit;
+}
+
+em {
+  font-style: italic;
+}
+
+del {
+  color: var(--fg-muted);
+}
+
+/* Inline code: a small light gray rounded background (`code` in GNOME docs looks the same). */
+code {
+  padding: 0.12em 0.36em;
+  border-radius: var(--radius-sm);
+  background: #f0f0ef;
+  color: var(--fg);
+  font-size: 0.92em;
+}
+
+/* ── Blockquote: accent bar on the left + rounded gray background, like a "card" ────────────────────── */
+
+blockquote {
+  /* ⚠️ Left/right margins are required: without them, the browser UA's
+     `blockquote { margin: 1em 40px }` applies, indenting the card 40px and misaligning the left accent bar
+     with the body text and `hr`'s left edge. */
+  margin: 1.2em 0;
+  padding: 0.7em 1em;
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm); /* Round only the left two corners: no border on the right */
+  background: #f6f6f5;
+  color: #4c4f54;
+}
+
+blockquote > :first-child {
+  margin-top: 0;
+}
+
+/* ── Lists ─────────────────────────────────────────────────────────────── */
+
+ul,
+ol {
+  padding-left: 1.5em;
+}
+
+li::marker {
+  color: var(--fg-faint);
+}
+
+/* ── Divider ───────────────────────────────────────────────────────────────
+ *
+ * User complained on 2026-09-26 that "dividers aren't distinct enough", so this one **doesn't follow Adwaita's
+ * divider**: GNOME's own divider is ~15% gray, fine in that UI,
+ * but too weak on white paper. Here use `--fg-faint` (4.63:1) + 2px: visible,
+ * but not as heavy as "Minimal"'s near-black divider — the personality difference between the two sets
+ * lands exactly here. (⚠️ Note: `--border-strong` is only 2.17:1 in light mode,
+ * still too weak for a divider; it's reserved for button outlines and popover borders — don't mix.)
+ *
+ * ⚠️ **Don't write `width`** (rationale in the `hr` paragraph of `minimal.css`);
+ * `margin` only takes effect with `.ProseMirror`.
+ */
+hr {
+  display: block;
+  height: 0;
+  border: 0;
+  border-top: 2px solid var(--fg-faint);
+}
+
+.ProseMirror hr {
+  margin: 2.2em 0;
+}
+
+/* ── Tables ─────────────────────────────────────────────────────────────── */
+
+/* ⚠️ Don't write `width: 100%`: width is handled by `prosemirror-tables`'s inline style
+   (see the table section of `editor.css`). */
+table {
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+th,
+td {
+  padding: 0.55em 0.8em;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: #f0f0ef;
+  color: #16191c;
+  font-weight: 700;
+}
+
+/* Alternating light background. ⚠️ `:nth-child(even)`: the header takes the first row, so starting from even rows
+   keeps the first data row from matching the header color (same convention as the fallback in `editor.css`). */
+tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+/* ⚠️ `video` and `img` are parallel (2026-09-28, image syntax pointing at the video player):
+   the editor's player styling is in `src/styles/video.css`, but the **export** path strips all class names
+   starting with `nota-` (`editor/export.ts`), and that side's video only recognizes element selectors
+   — so the size rule must also be written in the **document theme**. All three themes have this rule. */
+img,
+video {
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+}

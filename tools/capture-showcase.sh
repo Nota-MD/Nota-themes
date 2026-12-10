@@ -59,9 +59,7 @@ write_ui_settings() {
     cde-solaris) document_theme="cde-solaris" ;;
     plasma|macos|windows|windows10) document_theme="minimal" ;;
   esac
-  if [ "$mode" = "dark" ] && [ "$document_theme" != "cde" ] &&
-    [ "$document_theme" != "cde-solaris" ] &&
-    [ "$document_theme" != "ibm-documentation" ]; then
+  if [ "$mode" = "dark" ]; then
     document_theme="$document_theme-dark"
   fi
   cat > "$ui_config/nota/settings.toml" <<EOF

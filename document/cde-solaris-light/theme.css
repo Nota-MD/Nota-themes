@@ -1,0 +1,141 @@
+/**
+ * **CDE Solaris document style**.
+ *
+ * User's exact words: "Also make sure to mimic the **CDE default document style**, and **bitmap Song**. You can pick a
+ * bitmap Song symlink. One more change: **if the theme's preferred font is not in the system, show a popup warning**."
+ *
+ * # Where the look comes from
+ *
+ * Solaris 10 Crimson uses a slate body and a rose window frame. The document
+ * keeps CDE's square controls, bitmap type, and hard edges while changing the
+ * paper from classic teal to the two Solaris palette anchors.
+ *
+ * # Bitmap Song
+ *
+ * "Bitmap Song" = the **bitmap Song typeface** family. Hard edges cannot be achieved by outlining bitmap glyphs: such TTFs are still
+ * anti-aliased by WebKit. As of 2026-10-17, the final bundled font is the complete WenQuanYi Bitmap Song 16px
+ * TTF (Chinese and Latin share the same glyph set); Zpix and Noto Serif are fallbacks only.
+ * The font ships with the package; a missing font is a build error, and `ui/font-check.ts` treats bundled families as directly available.
+ *
+ * # Typography
+ *
+ * CDE's style is **square corners, tight spacing, no frills**: all border radii 0, slightly tight line height, headings with no decorative rule
+ * (on real hardware, headings are just bold at the same size), and separators are a 1px dark line.
+ */
+
+:root {
+  /* ── Canvas ── */
+  --doc-bg: #aeb2c3;
+  --doc-fg: #171923;
+  --fg: #171923;
+  --fg-muted: #343746;
+  --fg-faint: #5b5f70;
+  --border: #7d8193;
+  --border-strong: #b24d7a;
+  --bg-subtle: #9b9fb0;
+  --bg-raised: #bdc0ce;
+  --bg-hover: rgb(178 77 122 / 12%);
+  --bg-active: rgb(178 77 122 / 22%);
+  --radius: 0;
+  --radius-sm: 0;
+  --accent: #b24d7a;
+  --accent-fg: #ffffff;
+
+  /* ── Typography ── */
+  /* Prefer the complete WenQuanYi Bitmap Song; the rest are fallbacks that guarantee no tofu for Chinese. */
+  --font-doc: "Nota WenQuanYi Bitmap Song", "Noto Serif", "Noto Serif CJK SC",
+    "WenQuanYi Bitmap Song", "文泉驿点阵宋体", serif;
+  --doc-font-size: 1em;
+  --doc-line-height: 1.75;
+  --doc-h-weight: 400;
+  --doc-h-line-height: 1.3;
+  --doc-h1-size: 1.7em;
+  --doc-h2-size: 1.4em;
+  --doc-h3-size: 1.18em;
+  --doc-h4-size: 1.05em;
+  --doc-h5-size: 1em;
+  --doc-h6-size: 0.92em;
+
+  /* ── Selection ── */
+  --select-text-bg-color: #b24d7a;
+  --select-text-font-color: #ffffff;
+
+  /* ── Code highlighting: Solaris Crimson's rose, steel blue, and gray-purple ── */
+  --code-comment: #5b5f70;
+  --code-keyword: #8d3059;
+  --code-string: #315f62;
+  --code-number: #694270;
+  --code-function: #315073;
+  --code-attr: #694270;
+  --code-tag: #8d3059;
+}
+
+/* ── Headings: **no decorative rule** (on real hardware, headings are just bold, with no h1 underline) ──────── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: var(--doc-h-weight);
+  line-height: var(--doc-h-line-height);
+  /* ⚠️ Do not hardcode colors: follow `--doc-fg` (the 2026-10-16 "bold invisible on dark background"
+     issue was caused by hardcoded colors). */
+  color: inherit;
+  font-synthesis: none;
+}
+
+h1 {
+  font-size: var(--doc-h1-size);
+}
+h2 {
+  font-size: var(--doc-h2-size);
+}
+h3 {
+  font-size: var(--doc-h3-size);
+}
+h4 {
+  font-size: var(--doc-h4-size);
+}
+h5 {
+  font-size: var(--doc-h5-size);
+}
+h6 {
+  font-size: var(--doc-h6-size);
+  color: var(--fg-muted);
+}
+
+.ProseMirror h1 {
+  margin-top: 2em;
+}
+.ProseMirror h2 {
+  margin-top: 1.8em;
+}
+.ProseMirror h3 {
+  margin-top: 1.6em;
+}
+.ProseMirror h4,
+.ProseMirror h5,
+.ProseMirror h6 {
+  margin-top: 1.4em;
+}
+
+p {
+  margin: 0;
+  text-align: left;
+}
+
+strong {
+  /* The font has only one bitmap glyph set; `font-synthesis:none` ensures 700 is not synthesized as bold. */
+  font-family: "Nota WenQuanYi Bitmap Song", "Noto Serif", "Noto Serif CJK SC",
+    "WenQuanYi Bitmap Song", "文泉驿点阵宋体", serif;
+  font-weight: 700;
+  /* ⚠️ Inherit body text color (same fix as the 2026-10-16 issue). */
+  color: inherit;
+}
+
+/* The separator is that **dark line** (on real hardware it is just a 1px groove). */
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+}

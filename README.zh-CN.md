@@ -62,18 +62,28 @@ Adwaita，GitHub 使用 GitHub，Carbon 使用 IBM Documentation，CDE 使用 CD
 
 | 主题 | 文件 |
 |---|---|
-| Adwaita | [`document/adwaita/theme.css`](document/adwaita/theme.css) |
+| Adwaita（自适应） | [`document/adwaita/theme.css`](document/adwaita/theme.css) |
+| Adwaita 亮色 | [`document/adwaita-light/theme.css`](document/adwaita-light/theme.css) |
 | Adwaita 深色 | [`document/adwaita-dark/theme.css`](document/adwaita-dark/theme.css) |
-| 极简 | [`document/minimal/theme.css`](document/minimal/theme.css) |
+| 极简（自适应） | [`document/minimal/theme.css`](document/minimal/theme.css) |
+| 极简亮色 | [`document/minimal-light/theme.css`](document/minimal-light/theme.css) |
 | 极简深色 | [`document/minimal-dark/theme.css`](document/minimal-dark/theme.css) |
-| LaTeX | [`document/latex/theme.css`](document/latex/theme.css) |
+| LaTeX（自适应） | [`document/latex/theme.css`](document/latex/theme.css) |
+| LaTeX 亮色 | [`document/latex-light/theme.css`](document/latex-light/theme.css) |
 | LaTeX 深色 | [`document/latex-dark/theme.css`](document/latex-dark/theme.css) |
-| CDE | [`document/cde/theme.css`](document/cde/theme.css) |
-| CDE Solaris | [`document/cde-solaris/theme.css`](document/cde-solaris/theme.css) |
-| Vellum | [`document/vellum/theme.css`](document/vellum/theme.css) |
-| GitHub | [`document/github/theme.css`](document/github/theme.css) |
+| CDE（自适应） | [`document/cde/theme.css`](document/cde/theme.css) |
+| CDE 亮色 | [`document/cde-light/theme.css`](document/cde-light/theme.css) |
+| CDE 深色 | [`document/cde-dark/theme.css`](document/cde-dark/theme.css) |
+| CDE Solaris（自适应） | [`document/cde-solaris/theme.css`](document/cde-solaris/theme.css) |
+| CDE Solaris 亮色 | [`document/cde-solaris-light/theme.css`](document/cde-solaris-light/theme.css) |
+| CDE Solaris 深色 | [`document/cde-solaris-dark/theme.css`](document/cde-solaris-dark/theme.css) |
+| Vellum（自适应） | [`document/vellum/theme.css`](document/vellum/theme.css) |
+| Vellum 亮色 | [`document/vellum-light/theme.css`](document/vellum-light/theme.css) |
+| Vellum 深色 | [`document/vellum-dark/theme.css`](document/vellum-dark/theme.css) |
+| GitHub（自适应） | [`document/github/theme.css`](document/github/theme.css) |
+| GitHub 亮色 | [`document/github-light/theme.css`](document/github-light/theme.css) |
 | GitHub 深色 | [`document/github-dark/theme.css`](document/github-dark/theme.css) |
-| IBM Documentation | [`document/ibm-documentation/theme.css`](document/ibm-documentation/theme.css) |
+| IBM Documentation（自适应） | [`document/ibm-documentation/theme.css`](document/ibm-documentation/theme.css) |
 | IBM Documentation 亮色 | [`document/ibm-documentation-light/theme.css`](document/ibm-documentation-light/theme.css) |
 | IBM Documentation 深色 | [`document/ibm-documentation-dark/theme.css`](document/ibm-documentation-dark/theme.css) |
 

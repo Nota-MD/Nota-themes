@@ -33,14 +33,28 @@
   ],
   "document_themes": [
     "adwaita",
+    "adwaita-light",
     "adwaita-dark",
     "minimal",
+    "minimal-light",
     "minimal-dark",
     "latex",
+    "latex-light",
     "latex-dark",
     "cde",
+    "cde-light",
+    "cde-dark",
+    "cde-solaris",
+    "cde-solaris-light",
+    "cde-solaris-dark",
     "vellum",
+    "vellum-light",
+    "vellum-dark",
     "github",
-    "github-dark"
+    "github-light",
+    "github-dark",
+    "ibm-documentation",
+    "ibm-documentation-light",
+    "ibm-documentation-dark"
   ]
 }
