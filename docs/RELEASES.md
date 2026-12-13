@@ -1,9 +1,10 @@
 # Rolling releases
 
-Theme packages use rolling GitHub Releases identified by their release date:
+Theme packages use rolling GitHub Releases identified by their release date
+and that day's sequence number:
 
 ```text
-release-20270101
+update-20270101-1
 ```
 
 Individual interface and document theme packages continue to use their own
@@ -21,4 +22,5 @@ Release requirements:
 - the Release must become GitHub's latest release;
 - release notes list changed packages and inherited packages separately;
 - unchanged theme IDs must retain their existing archive URL and checksum;
-- repeated releases on one date use `release-YYYYMMDD.2`, then `.3`.
+- repeated releases on one date use `update-YYYYMMDD-2`, then `-3`; the first
+  release is `-1`.

@@ -108,7 +108,7 @@ Theme packages are available under [Releases](https://github.com/Nota-MD/Nota-th
 Version, compatibility and download locations are also published in
 [`latest.json`](latest.json). Consumers should ignore unknown fields.
 
-GitHub Releases use rolling date tags such as `release-20270101`. Theme packages
+GitHub Releases use rolling date tags such as `update-20270101-1`. Theme packages
 keep their own semantic versions. See [`docs/RELEASES.md`](docs/RELEASES.md):
 unchanged packages in `latest.json` may continue to point at older Releases.
 
