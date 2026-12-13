@@ -97,6 +97,8 @@
   --code-function: #0f62fe;
   --code-attr: #9f1853;
   --code-tag: #8a3ffc;
+  --code-block-line-number: #c6c6c6;
+  --source-line-number: var(--fg-muted);
 }
 
 #write {
@@ -280,6 +282,8 @@ input[type="checkbox"] { accent-color: var(--accent); }
     --code-function: #78a9ff;
     --code-attr: #ff7eb6;
     --code-tag: #be95ff;
+    --code-block-line-number: #c6c6c6;
+    --source-line-number: var(--fg-muted);
   }
 
   h1,
@@ -330,6 +334,8 @@ input[type="checkbox"] { accent-color: var(--accent); }
   --code-function: #78a9ff;
   --code-attr: #ff7eb6;
   --code-tag: #be95ff;
+  --code-block-line-number: #c6c6c6;
+  --source-line-number: var(--fg-muted);
 }
 
 h1,
