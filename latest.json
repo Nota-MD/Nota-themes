@@ -1,24 +1,24 @@
 {
   "schema": 1,
   "repository": "Nota-themes",
-  "release": "update-20261213-1",
-  "generated_at": "2026-12-13T12:43:05Z",
+  "release": "update-20261213-2",
+  "generated_at": "2026-12-13T13:00:02Z",
   "packages": [
     {
       "id": "nota-ui-themes",
       "type": "interface",
-      "version": "0.9.0",
-      "file": "nota-ui-themes-0.9.0.zip",
-      "sha256": "e3d5d4a4064494613b89abae7fefd8c044054b8c7f746bafdec55c5434226be7",
-      "url": "https://github.com/Nota-MD/Nota-themes/releases/download/update-20261213-1/nota-ui-themes-0.9.0.zip"
+      "version": "0.9.1",
+      "file": "nota-ui-themes-0.9.1.zip",
+      "sha256": "1d0a051695a3383d83628f79845d1e6bbcf2c4a9adad0f167e07f52c96ec52bc",
+      "url": "https://github.com/Nota-MD/Nota-themes/releases/download/update-20261213-2/nota-ui-themes-0.9.1.zip"
     },
     {
       "id": "nota-document-themes",
       "type": "document",
-      "version": "0.9.0",
-      "file": "nota-document-themes-0.9.0.zip",
-      "sha256": "1e4eaddad01491619b3faa5c101965cfb82fe2edb1855199e154055b5b60ef63",
-      "url": "https://github.com/Nota-MD/Nota-themes/releases/download/update-20261213-1/nota-document-themes-0.9.0.zip"
+      "version": "0.9.1",
+      "file": "nota-document-themes-0.9.1.zip",
+      "sha256": "e72a1d7170c0d6e20f1027b24034e109a3a64245cd7ca2ae941dc063b4d6674d",
+      "url": "https://github.com/Nota-MD/Nota-themes/releases/download/update-20261213-2/nota-document-themes-0.9.1.zip"
     }
   ],
   "interface_themes": [
